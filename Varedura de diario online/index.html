@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapeador de Data para ID</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 2em;
+            background-color: #f4f4f9;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        label {
+            font-weight: bold;
+        }
+        input[type="date"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #resultado {
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2c3e50;
+            padding: 10px;
+            border: 2px solid #3498db;
+            border-radius: 5px;
+            background-color: #ecf0f1;
+            min-width: 250px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Mapear Data para ID</h1>
+    
+    <label for="dataInput">Escolha uma data:</label>
+    <input type="date" id="dataInput">
+    <button onclick="encontrarID()">Encontrar ID</button>
+    
+    <div id="resultado">Aguardando a data...</div>
+
+    <script>
+        function encontrarID() {
+            const ID_INICIAL = 5309;
+            const DATA_BASE_STR = '2025-07-23';
+
+            const dataInput = document.getElementById('dataInput').value;
+            const resultadoDiv = document.getElementById('resultado');
+
+            // Verifica se a data foi selecionada
+            if (!dataInput) {
+                resultadoDiv.textContent = 'Por favor, selecione uma data.';
+                return;
+            }
+
+            // Converte as datas para objetos Date
+            const dataBase = new Date(DATA_BASE_STR);
+            const dataAlvo = new Date(dataInput);
+
+            // Calcula a diferença em milissegundos
+            const diffTempo = dataAlvo.getTime() - dataBase.getTime();
+
+            // Converte a diferença de milissegundos para dias
+            const diffDias = Math.floor(diffTempo / (1000 * 60 * 60 * 24));
+
+            // Calcula o ID correspondente
+            const idCalculado = ID_INICIAL + diffDias;
+
+            // Exibe o resultado
+            resultadoDiv.textContent = `ID Correspondente: ${idCalculado}`;
+        }
+    </script>
+</body>
+</html>
